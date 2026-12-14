@@ -1,0 +1,62 @@
+<svg width="220" height="220" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <!-- Gradient -->
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FF7A00"/>
+    </linearGradient>
+
+    <!-- Glow Effect -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rotating Ring -->
+  <circle cx="100" cy="100" r="85"
+          stroke="url(#grad)"
+          stroke-width="6"
+          fill="none"
+          stroke-dasharray="20 10">
+
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      from="0 100 100"
+      to="360 100 100"
+      dur="6s"
+      repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="70"
+          fill="url(#grad)"
+          filter="url(#glow)">
+          
+    <animate attributeName="r"
+      values="70;74;70"
+      dur="2s"
+      repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Code Symbol -->
+  <text x="100"
+        y="120"
+        text-anchor="middle"
+        font-size="60"
+        font-family="monospace"
+        fill="white">
+        &lt;/&gt;
+
+    <animate attributeName="opacity"
+      values="0.6;1;0.6"
+      dur="2s"
+      repeatCount="indefinite"/>
+  </text>
+
+</svg>
